@@ -1,4 +1,4 @@
-# One pod per build. Containers share the workspace, so all run as user 1000.
+# One pod per build. No YAML anchors: the Jenkins parser does not support them. Containers share the workspace, so all run as user 1000.
 apiVersion: v1
 kind: Pod
 spec:
@@ -21,7 +21,7 @@ spec:
         - { name: PIP_TRUSTED_HOST, value: nexus.nexus.svc.cluster.local }
         - { name: PIP_CACHE_DIR, value: /cache/pip }
       resources: { requests: { cpu: 500m, memory: 512Mi }, limits: { memory: 2Gi } }
-      volumeMounts: &cache [{ name: cache, mountPath: /cache }]
+      volumeMounts: [{ name: cache, mountPath: /cache }]
     - name: semgrep
       image: nexus.nexus.svc.cluster.local:8083/semgrep/semgrep:1.190.0-nonroot
       command: [sleep, infinity]
@@ -35,13 +35,13 @@ spec:
         - { name: TRIVY_CACHE_DIR, value: /cache/trivy }
         - { name: TRIVY_CACHE_BACKEND, value: memory } # lets builds share the database without locking
       resources: { requests: { cpu: 200m, memory: 512Mi }, limits: { memory: 2Gi } }
-      volumeMounts: *cache
+      volumeMounts: [{ name: cache, mountPath: /cache }]
     - name: sonar
       image: nexus.nexus.svc.cluster.local:8083/sonarsource/sonar-scanner-cli:12.5.0.4351_8.5.0
       command: [sleep, infinity]
       env: [{ name: SONAR_USER_HOME, value: /cache/sonar }]
       resources: { requests: { cpu: 200m, memory: 512Mi }, limits: { memory: 2Gi } }
-      volumeMounts: *cache
+      volumeMounts: [{ name: cache, mountPath: /cache }]
     - name: buildkit # rootless: builds images without a privileged container
       image: nexus.nexus.svc.cluster.local:8083/moby/buildkit:v0.35.2-rootless
       command: [sleep, infinity]
