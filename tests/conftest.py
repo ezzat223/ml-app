@@ -37,7 +37,7 @@ class Handler(BaseHTTPRequestHandler):
         if self.headers["Authorization"] != AUTH:
             return self._reply(401)
         if self.path in self.server.files:
-            return self._reply(400)
+            return self._reply(409)  # what Nexus 3.99 answers
         self.server.files[self.path] = body
         self.server.uploads.append(self.path)
         return self._reply(201)
