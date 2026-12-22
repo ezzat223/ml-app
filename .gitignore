@@ -9,3 +9,10 @@ dist/
 .ruff_cache/
 .superpowers/
 .env
+junit.xml
+*.sarif
+trivy-*.json
+trivy-scan.sh
+buildkitd.toml
+.gitops/
+.smoke_test.py

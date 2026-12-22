@@ -1,0 +1,13 @@
+rules:
+  - id: unverified-model-load
+    languages: [python]
+    severity: ERROR
+    message: >-
+      Loading a model file can run any code inside it. Only app.py may do this, because its file
+      was checked against the SHA-256 recorded in Git before the app started.
+    pattern-either:
+      - pattern: joblib.load(...)
+      - pattern: pickle.load(...)
+      - pattern: pickle.loads(...)
+    paths:
+      exclude: [/src/mlapp/app.py]

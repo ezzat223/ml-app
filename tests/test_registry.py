@@ -92,3 +92,9 @@ def test_error_includes_the_reason_nexus_gives(models, monkeypatch, bundle):
     monkeypatch.setitem(models._headers, "Content-Type", form)
     with pytest.raises(RegistryError, match="HTTP 400: Unable to parse form content"):
         models.publish("ml-models-dev", "v1", bundle)
+
+
+@pytest.mark.parametrize("bad", ["file:///etc", "ftp://nexus", "nexus:8081", ""])
+def test_only_http_urls_are_accepted(bad):
+    with pytest.raises(ValueError, match="http"):
+        NexusModels(bad, "ci", "secret")

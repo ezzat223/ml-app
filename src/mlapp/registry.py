@@ -42,6 +42,8 @@ def _sha256(data: bytes) -> str:
 
 class NexusModels:
     def __init__(self, base_url: str, user: str, password: str):
+        if not base_url.startswith(("http://", "https://")):
+            raise ValueError(f"the Nexus URL must start with http:// or https://, got {base_url!r}")
         self._base_url = base_url.rstrip("/")
         token = base64.b64encode(f"{user}:{password}".encode()).decode()
         self._headers = {

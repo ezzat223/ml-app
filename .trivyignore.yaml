@@ -1,0 +1,6 @@
+# Each exception names one finding, says why, and expires:
+# vulnerabilities:
+#   - id: CVE-2026-12345
+#     statement: Not reachable, we never parse untrusted XML.
+#     expired_at: 2027-01-31
+vulnerabilities: []
