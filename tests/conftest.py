@@ -36,6 +36,9 @@ class Handler(BaseHTTPRequestHandler):
         body = self.rfile.read(int(self.headers["Content-Length"]))
         if self.headers["Authorization"] != AUTH:
             return self._reply(401)
+        if self.headers["Content-Type"] == "application/x-www-form-urlencoded":
+            # urllib's default. Nexus tries to parse the body as a form and fails on binary data.
+            return self._reply(400, b"Unable to parse form content")
         if self.path in self.server.files:
             return self._reply(409)  # what Nexus 3.99 answers
         self.server.files[self.path] = body

@@ -85,3 +85,10 @@ def test_wrong_password_is_reported(url, bundle):
 def test_unsafe_version_is_rejected(models, version):
     with pytest.raises(ValueError):
         models.promote(version)
+
+
+def test_error_includes_the_reason_nexus_gives(models, monkeypatch, bundle):
+    form = "application/x-www-form-urlencoded"
+    monkeypatch.setitem(models._headers, "Content-Type", form)
+    with pytest.raises(RegistryError, match="HTTP 400: Unable to parse form content"):
+        models.publish("ml-models-dev", "v1", bundle)

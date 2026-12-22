@@ -44,7 +44,11 @@ class NexusModels:
     def __init__(self, base_url: str, user: str, password: str):
         self._base_url = base_url.rstrip("/")
         token = base64.b64encode(f"{user}:{password}".encode()).decode()
-        self._headers = {"Authorization": f"Basic {token}"}
+        self._headers = {
+            "Authorization": f"Basic {token}",
+            # urllib would label uploads as form data, which Nexus then fails to parse.
+            "Content-Type": "application/octet-stream",
+        }
 
     def publish(self, repo: str, version: str, bundle_dir: Path) -> str:
         model = (bundle_dir / MODEL_FILE).read_bytes()
@@ -114,6 +118,7 @@ class NexusModels:
         except urllib.error.HTTPError as error:
             if error.code == 404:
                 raise ModelNotFound(f"{repo}/{version}/{name} not found") from error
-            raise RegistryError(f"{method} {url} returned HTTP {error.code}") from error
+            reason = error.read(300).decode(errors="replace").strip()
+            raise RegistryError(f"{method} {url} returned HTTP {error.code}: {reason}") from error
         except urllib.error.URLError as error:
             raise RegistryError(f"cannot reach {url}: {error.reason}") from error
