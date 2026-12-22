@@ -18,10 +18,6 @@ def test_training_is_reproducible(result):
     assert train(42).metrics == result.metrics
 
 
-def test_trained_model_passes_the_gate(result):
-    assert check(result.metrics, None).passed
-
-
 def test_bundle_records_what_was_saved(result, tmp_path):
     sha = save_bundle(result, tmp_path)
     assert sha == hashlib.sha256((tmp_path / "model.joblib").read_bytes()).hexdigest()

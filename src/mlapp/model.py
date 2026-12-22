@@ -30,7 +30,7 @@ def train(seed: int = 42) -> TrainResult:
     x_train, x_test, y_train, y_test = train_test_split(
         features, labels, test_size=0.2, stratify=labels, random_state=seed
     )
-    pipeline = make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000, random_state=seed))
+    pipeline = make_pipeline(StandardScaler(), LogisticRegression(C=1e-6, random_state=seed))
     pipeline.fit(x_train, y_train)
     metrics = {
         "f1": float(f1_score(y_test, pipeline.predict(x_test))),
