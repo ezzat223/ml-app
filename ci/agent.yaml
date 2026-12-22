@@ -19,6 +19,8 @@ spec:
         - { name: HOME, value: /tmp }
         - { name: PATH, value: "/tmp/venv/bin:/usr/local/bin:/usr/bin:/bin" }
         - { name: PIP_INDEX_URL, value: "http://nexus.nexus.svc.cluster.local:8081/repository/pypi-group/simple" }
+        # The first download of a big package through a new Nexus can take a while before the first byte.
+        - { name: PIP_DEFAULT_TIMEOUT, value: "180" }
         - { name: PIP_TRUSTED_HOST, value: nexus.nexus.svc.cluster.local }
         - { name: PIP_CACHE_DIR, value: /cache/pip }
       resources: { requests: { cpu: 500m, memory: 512Mi }, limits: { memory: 2Gi } }
