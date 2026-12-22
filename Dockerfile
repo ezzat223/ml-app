@@ -1,4 +1,3 @@
-# syntax=docker/dockerfile:1
 ARG BASE_REGISTRY=docker.io
 FROM ${BASE_REGISTRY}/library/python:3.13-slim AS build
 ARG PIP_INDEX_URL=https://pypi.org/simple
