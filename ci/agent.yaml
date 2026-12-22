@@ -17,6 +17,7 @@ spec:
       command: [sleep, infinity]
       env:
         - { name: HOME, value: /tmp }
+        - { name: PATH, value: "/tmp/venv/bin:/usr/local/bin:/usr/bin:/bin" }
         - { name: PIP_INDEX_URL, value: "http://nexus.nexus.svc.cluster.local:8081/repository/pypi-group/simple" }
         - { name: PIP_TRUSTED_HOST, value: nexus.nexus.svc.cluster.local }
         - { name: PIP_CACHE_DIR, value: /cache/pip }

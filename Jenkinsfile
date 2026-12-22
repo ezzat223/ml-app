@@ -10,7 +10,6 @@ pipeline {
   environment {
     IMAGE_TAG = "${BUILD_NUMBER}-${GIT_COMMIT.take(7)}"
     MODEL_VERSION = "m${BUILD_NUMBER}-${GIT_COMMIT.take(7)}"
-    PATH = "/tmp/venv/bin:${PATH}"
   }
   stages {
     stage('Prepare') {
