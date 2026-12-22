@@ -6,7 +6,6 @@ pipeline {
     disableConcurrentBuilds()
     timeout(time: 30, unit: 'MINUTES')
     buildDiscarder(logRotator(numToKeepStr: '20'))
-    timestamps()
   }
   environment {
     IMAGE_TAG = "${BUILD_NUMBER}-${GIT_COMMIT.take(7)}"
