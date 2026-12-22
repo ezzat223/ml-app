@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.coverage
+coverage.xml
+dist/
+*.tar
+*.sarif
+.pytest_cache/
+.ruff_cache/
+.superpowers/
+.env
