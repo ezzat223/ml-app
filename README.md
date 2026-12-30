@@ -18,3 +18,4 @@ After editing `requirements.in` or `requirements-dev.in`, recompile both:
 
     uv pip compile --universal --python-version 3.13 --generate-hashes requirements.in -o requirements.txt
     uv pip compile --universal --python-version 3.13 --generate-hashes requirements-dev.in -o requirements-dev.txt
+Lab 1 was here.
